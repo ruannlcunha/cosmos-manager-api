@@ -144,6 +144,13 @@ export async function insertPersonagemCondicoes(personagemId) {
     return rows[0].id;
 }
 
+export async function insertPersonagemEquipamento(personagemId, tipo) {
+    const { rows } = await pool.query(
+        "INSERT INTO personagem_equipamento (personagem_id, tipo) VALUES ($1, $2) RETURNING id",
+        [personagemId, tipo]);
+    return rows[0].id;
+}
+
 export async function insertClasse(data) {
     const { rows } = await pool.query(
         "INSERT INTO personagem_classe (personagem_id, nome, nivel, beneficios, poderes) VALUES ($1, $2, $3, $4, $5) RETURNING id",
@@ -160,8 +167,8 @@ export async function insertFeitico(data) {
 
 export async function insertItem(data) {
     const { rows } = await pool.query(
-        "INSERT INTO personagem_item (personagem_id, imagem_id, nome, descricao) VALUES ($1, $2, $3, $4) RETURNING id",
-        [data.personagemId, data.imagem_id, data.nome, data.descricao]);
+        "INSERT INTO personagem_item (personagem_id, imagem_id, nome, descricao, custo) VALUES ($1, $2, $3, $4, $5) RETURNING id",
+        [data.personagemId, data.imagem_id, data.nome, data.descricao, data.custo]);
     return rows[0].id;
 }
 

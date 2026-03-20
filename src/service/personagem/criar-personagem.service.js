@@ -1,3 +1,4 @@
+import { EQUIPAMENTO_TIPO } from '../../constants/index.js';
 import * as personagemRepository from '../../repository/personagem.repository.js';
 
 export async function criarPersonagemService(data) {
@@ -8,6 +9,11 @@ export async function criarPersonagemService(data) {
     await personagemRepository.insertPersonagemPontos(personagemId)
     await personagemRepository.insertPersonagemAtributos(personagemId)
     await personagemRepository.insertPersonagemCondicoes(personagemId)
+    
+    await personagemRepository.insertPersonagemEquipamento(personagemId, EQUIPAMENTO_TIPO.ARMADURA)
+    await personagemRepository.insertPersonagemEquipamento(personagemId, EQUIPAMENTO_TIPO.MAO_PRIMARIA)
+    await personagemRepository.insertPersonagemEquipamento(personagemId, EQUIPAMENTO_TIPO.MAO_SECUNDARIA)
+    await personagemRepository.insertPersonagemEquipamento(personagemId, EQUIPAMENTO_TIPO.ACESSORIO)
 
     return personagemId;
 }
